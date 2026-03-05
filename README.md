@@ -1,118 +1,95 @@
-# MERN Ecommerce
+# ContainerHub 🚀
 
-## Description
+A DevOps project where I took an open-source MERN e-commerce application and built production-grade cloud infrastructure around it — containerizing all three services, deploying on Azure Kubernetes Service, and automating the entire release pipeline with Azure DevOps CI/CD.
 
-An ecommerce store built with MERN stack, and utilizes third party API's. This ecommerce store enable three main different flows or implementations:
+The app itself is a 3-tier e-commerce platform (client, server, MongoDB). My work was everything around it: Docker, Kubernetes, Helm, and the pipeline.
 
-1. Buyers browse the store categories, products and brands
-2. Sellers or Merchants manage their own brand component
-3. Admins manage and control the entire store components 
+---
 
-### Features:
+## What I built
 
-  * Node provides the backend environment for this application
-  * Express middleware is used to handle requests, routes
-  * Mongoose schemas to model the application data
-  * React for displaying UI components
-  * Redux to manage application's state
-  * Redux Thunk middleware to handle asynchronous redux actions
+- Containerized all 3 services (client, server, database) using Docker
+- Pushed images to Azure Container Registry (ACR)
+- Deployed on AKS using Kubernetes manifests — Deployments, ConfigMaps, Ingress, and HPA
+- Set up a 4-stage CI/CD pipeline in Azure DevOps: build → scan → push → deploy
+- Debugged real deployment failures across networking and config layers
+- Documented the full Kubernetes architecture
 
-## Demo
+---
 
-This application is deployed on Vercel Please check it out :smile: [here](https://mern-store-gold.vercel.app).
+## Tech & Tools
 
-See admin dashboard [demo](https://mernstore-bucket.s3.us-east-2.amazonaws.com/admin.mp4)
+- **Containerization** — Docker, Docker Compose
+- **Orchestration** — Kubernetes (AKS), Helm
+- **Cloud** — Azure Kubernetes Service, Azure Container Registry
+- **CI/CD** — Azure DevOps Pipelines
+- **Config** — Kubernetes ConfigMaps, Ingress Controller, HPA
+- **App Stack** — MERN (MongoDB, Express, React, Node.js)
 
-## Docker Guide
+---
 
-To run this project locally you can use docker compose provided in the repository. Here is a guide on how to run this project locally using docker compose.
-
-Clone the repository
-```
-git clone https://github.com/mohamedsamara/mern-ecommerce.git
-```
-
-Edit the dockercompose.yml file and update the the values for MONGO_URI and JWT_SECRET
-
-Then simply start the docker compose:
+## Repo structure
 
 ```
+ContainerHub/
+├── client/               # React frontend
+├── server/               # Node.js + Express backend
+├── k8s/                  # Kubernetes manifests (my work)
+│   ├── client-deployment.yml
+│   ├── server-deployment.yaml
+│   ├── mongodb.yaml
+│   ├── configmap-server.yml
+│   └── ingress.yaml
+└── docker-compose.yml    # Local multi-container setup
+```
+
+---
+
+## CI/CD Pipeline
+
+The Azure DevOps pipeline runs automatically on every push:
+
+```
+1. Build    → builds Docker images for client and server
+2. Scan     → security scan on images before pushing
+3. Push     → pushes tagged images to Azure Container Registry
+4. Deploy   → applies Kubernetes manifests to AKS cluster
+```
+
+---
+
+## Kubernetes setup
+
+Each service runs as an independent deployment on AKS:
+
+- **client-deployment.yml** — React frontend deployment + service
+- **server-deployment.yaml** — Node.js backend deployment + service
+- **mongodb.yaml** — MongoDB deployment with persistent volume
+- **configmap-server.yml** — environment config for the server (no hardcoded secrets)
+- **ingress.yaml** — routes external traffic to the right service
+
+---
+
+## Running locally with Docker Compose
+
+```bash
+git clone https://github.com/ananyasaxena13/ContainerHub---AKS-Hosted-E-Commerce-Platform.git
+cd ContainerHub---AKS-Hosted-E-Commerce-Platform
+```
+
+Create a `.env` file in `/server`:
+```
+MONGO_URI=your_mongo_uri
+JWT_SECRET=your_secret
+```
+
+```bash
 docker-compose build
 docker-compose up
 ```
 
-## Database Seed
+App runs at `http://localhost:3000`
 
-* The seed command will create an admin user in the database
-* The email and password are passed with the command as arguments
-* Like below command, replace brackets with email and password. 
-* For more information, see code [here](server/utils/seed.js)
+---
 
-```
-npm run seed:db [email-***@****.com] [password-******] // This is just an example.
-```
-
-## Install
-
-`npm install` in the project root will install dependencies in both `client` and `server`. [See package.json](package.json)
-
-Some basic Git commands are:
-
-```
-git clone https://github.com/mohamedsamara/mern-ecommerce.git
-cd project
-npm install
-```
-
-## ENV
-
-Create `.env` file for both client and server. See examples:
-
-[Frontend ENV](client/.env.example)
-
-[Backend ENV](server/.env.example)
-
-
-## Vercel Deployment
-
-Both frontend and backend are deployed on Vercel from the same repository. When deploying on Vercel, make sure to specifiy the root directory as `client` and `server` when importing the repository. See [client vercel.json](client/vercel.json) and [server vercel.json](server/vercel.json).
-
-## Start development
-
-```
-npm run dev
-```
-
-## Languages & tools
-
-- [Node](https://nodejs.org/en/)
-
-- [Express](https://expressjs.com/)
-
-- [Mongoose](https://mongoosejs.com/)
-
-- [React](https://reactjs.org/)
-
-- [Webpack](https://webpack.js.org/)
-
-
-### Code Formatter
-
-- Add a `.vscode` directory
-- Create a file `settings.json` inside `.vscode`
-- Install Prettier - Code formatter in VSCode
-- Add the following snippet:  
-
-```json
-
-    {
-      "editor.formatOnSave": true,
-      "prettier.singleQuote": true,
-      "prettier.arrowParens": "avoid",
-      "prettier.jsxSingleQuote": true,
-      "prettier.trailingComma": "none",
-      "javascript.preferences.quoteStyle": "single",
-    }
-
-```
-
+Built by [Ananya Saxena](https://github.com/ananyasaxena13)
